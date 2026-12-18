@@ -1,92 +1,97 @@
 # TruthLens — AI Media Detector
 
-Detect AI-generated images & videos using the **Sightengine GenAI API**.
+TruthLens is an AI-powered media detection application that helps users identify AI-generated images and videos using the Sightengine GenAI API.
 
----
+## Features
+
+- Detect AI-generated images and videos.
+- Analyze media using the Sightengine API.
+- Display AI detection scores.
+- Show analysis results in a user-friendly interface.
+- Contact page for user queries.
+
+## Tech Stack
+
+**Frontend:**
+- React.js
+- Vite
+- JavaScript
+- CSS
+
+**Backend:**
+- Node.js
+- Express.js
+- Sightengine GenAI API
 
 ## Project Structure
 
-```
-truthlens/
+```text
+TruthLens/
 ├── index.html
 ├── vite.config.js
-├── package.json          ← Frontend (React + Vite)
+├── package.json
 ├── src/
 │   ├── App.jsx
 │   ├── main.jsx
 │   ├── index.css
-│   ├── utils/helpers.js
+│   ├── utils/
 │   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── Footer.jsx
-│   │   ├── ScoreCircle.jsx
-│   │   ├── MetricBar.jsx
-│   │   └── ResultCard.jsx
 │   └── pages/
-│       ├── HomePage.jsx
-│       ├── CheckPage.jsx
-│       ├── AboutPage.jsx
-│       └── ContactPage.jsx
 └── server/
-    ├── package.json      ← Backend (Express proxy)
-    └── index.js          ← Calls Sightengine API
+    ├── package.json
+    └── index.js
 ```
 
----
+## Installation & Setup
 
-## Setup & Run
+### 1. Clone the Repository
 
-You need **two terminals** — one for backend, one for frontend.
+```bash
+git clone https://github.com/Ankit4142/TruthLens.git
+cd TruthLens
+```
 
-### Terminal 1 — Start Backend (Express Proxy)
+### 2. Install Frontend Dependencies
+
+```bash
+npm install
+```
+
+### 3. Install Backend Dependencies
 
 ```bash
 cd server
 npm install
-npm run dev
 ```
 
-Server starts at: `http://localhost:3001`
-
-### Terminal 2 — Start Frontend (Vite React)
+### 4. Start Backend
 
 ```bash
-# Back in root folder
-npm install
 npm run dev
 ```
 
-App opens at: `http://localhost:5173`
+### 5. Start Frontend
 
----
+Open another terminal in the project root folder and run:
+
+```bash
+npm run dev
+```
+
+The application will run locally at:
+
+`http://localhost:5173`
 
 ## How It Works
 
-```
-Browser → POST /api/analyse (multipart file)
-       → Express server (localhost:3001)
-       → Sightengine API (genai + type models)
-       → JSON result back to browser
-```
+1. User uploads an image or video.
+2. Frontend sends the media to the Express backend.
+3. Backend communicates with the Sightengine API.
+4. API returns the detection result.
+5. TruthLens displays the analysis to the user.
 
-The Express server acts as a **CORS proxy** because Sightengine does not allow
-direct browser-to-API calls.
+## Author
 
----
+**Ankit Kumar**
 
-## Sightengine Models Used
-
-| Model  | What it detects                          |
-|--------|------------------------------------------|
-| `genai`| AI-generated probability (0.0 – 1.0)    |
-| `type` | photo / illustration / deepfake / ai     |
-
-Score is calculated as: `round(ai_generated * 10)` clamped to 1–10.
-
----
-
-## Production Deployment
-
-- Deploy the `server/` folder to any Node.js host (Railway, Render, Fly.io)
-- Update `BACKEND_URL` in `src/pages/CheckPage.jsx` to your deployed server URL
-- Build frontend: `npm run build` → deploy `dist/` to Vercel / Netlify
+GitHub: https://github.com/Ankit4142
