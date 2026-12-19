@@ -2,7 +2,7 @@ import { useState, useRef, useCallback } from "react";
 import ResultCard from "../components/ResultCard";
 import { MAX_FILE_SIZE, clamp } from "../utils/helpers";
 
-const BACKEND_URL = "/api/analyse";
+const BACKEND_URL = "https://truthlens-backend-e6f1.onrender.com/api/analyse";
 
 export default function CheckPage() {
   const [file, setFile]       = useState(null);
